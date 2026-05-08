@@ -30,6 +30,8 @@ dependencies = [
     "openstudio==3.6.1",
     "gdown",
     "ray[rllib]",
+    # __init__.py imports plot_green_light which imports matplotlib unconditionally.
+    "matplotlib",
 ]
 
 [project.optional-dependencies]
@@ -44,11 +46,17 @@ dev = [
 "Bug Reports" = "https://github.com/greenpeer/GreenLightPlus/issues"
 "Source" = "https://github.com/greenpeer/GreenLightPlus"
 
-[project.scripts]
-GreenLightPlus = "GreenLight_Sim.cli:main"
-
 [tool.setuptools]
 include-package-data = true
-
-[tool.setuptools.packages.find]
-where = ["."]
+# Map the repository root to the GreenLightPlus package, so the source tree
+# (no GreenLightPlus/ subdir) installs to the same import path as the PyPI
+# wheel. Without this, the package was only buildable through an out-of-tree
+# restructuring step done at release time, breaking pip install from source.
+package-dir = {"GreenLightPlus" = "."}
+packages = [
+    "GreenLightPlus",
+    "GreenLightPlus.core",
+    "GreenLightPlus.create_green_light_model",
+    "GreenLightPlus.result_analysis",
+    "GreenLightPlus.service_functions",
+]
