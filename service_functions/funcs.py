@@ -91,7 +91,7 @@ def trapz_arrays(val_array, x):
         time_sequence = x[:, 0]
 
         # Calculate the trapezoidal integration
-        result = np.trapz(y, time_sequence)
+        result = np.trapezoid(y, time_sequence)
     else:
         result = 0
 
@@ -133,7 +133,7 @@ def calculate_energy_consumption(gl, *array_keys):
         combined_array += array_n
 
     # Calculate energy consumption using the trapezoidal rule, and convert the result to MJ
-    energy_consumption = np.trapz(combined_array[:, 1], time_sequence)
+    energy_consumption = np.trapezoid(combined_array[:, 1], time_sequence)
 
     return energy_consumption
 

@@ -400,7 +400,7 @@ def combine_all_data(epw_data: pd.DataFrame, vaporDens: np.ndarray, co2: np.ndar
     expanded_daily_rad_sum_shifted[-1] = 0  # Set the last value to 0
 
     # Calculate vapor pressure from vapor density and temperature
-    vapor_pressure = rh2vapor_dens(
+    vapor_pressure = vapor_density_to_pressure(
         epw_data["Dry Bulb Temperature (°C)"], vaporDens)
 
     # Create a new DataFrame to combine all weather parameters
