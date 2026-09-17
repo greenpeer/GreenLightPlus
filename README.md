@@ -91,6 +91,8 @@ More weather files can be downloaded from the [EnergyPlus Weather Database](http
 
 ## Installation
 
+Requires Python 3.8 or later.
+
 ```bash
 pip install GreenLightPlus
 ```
